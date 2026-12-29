@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pembuka - Pengaturan Jam Mengajar Guru | SMANKO SULSEL</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo SMANKO fix (bg putih).png">
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #09355c;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ===== HERO PEMBUKA ===== */
+    .hero-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 40px 20px 56px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 76, 129, 0.25);
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    .hero-header h1 { margin: 6px 0 0; font-size: 1.75rem; font-weight: 700; }
+    .hero-header .school { font-size: 1rem; color: #e2e8f0; font-weight: 500; }
+    .hero-subtitle {
+      max-width: 640px;
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .hero-badge {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: -30px auto 40px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* ===== TOOLBAR ===== */
+    .toolbar {
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+    }
+    .toolbar input[type="text"],
+    .toolbar select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .toolbar input[type="text"] { min-width: 220px; flex: 1; max-width: 320px; }
+    .toolbar select { min-width: 180px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #e2e8f0; color: var(--text); }
+    .btn-outline:hover { background: #cbd5e1; }
+    .btn-disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ===== KARTU TAHUN & SEMESTER ===== */
+    .year-section { margin-bottom: 28px; }
+    .year-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .portal-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(15, 76, 129, 0.12);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sem-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .sem-ganjil { background: #dbeafe; color: #1d4ed8; }
+    .sem-genap  { background: #fef3c7; color: #b45309; }
+    .sem-lain   { background: #f1f5f9; color: #475569; }
+
+    .status-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-badge.arsip { background: #f1f5f9; color: #64748b; }
+
+    .card-title { margin: 12px 0 0; font-size: 1.05rem; color: var(--text); font-weight: 700; }
+    .card-meta { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .card-path {
+      margin: 8px 0 0;
+      font-size: 0.75rem;
+      color: #64748b;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 6px;
+      word-break: break-all;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .state-box {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .state-box.error { color: var(--danger); }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid #e2e8f0;
+      background: var(--card);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <img
+        class="hero-logo"
+        src="assets/img/Logo SMANKO fix (bg putih).png"
+        alt="Logo SMANKO SULSEL"
+        onerror="this.src='https://via.placeholder.com/84?text=SMANKO'"
+      />
+      <h1>Portal Pengaturan Jam Mengajar Guru</h1>
+      <div class="school">SMAN Khusus Keberbakatan Olahraga Provinsi Sulawesi Selatan</div>
+      <p class="hero-subtitle">Pilih tahun pelajaran dan semester di bawah ini untuk masuk ke aplikasi pengaturan jam mengajar guru.</p>
+      <div class="hero-badge" id="portal-meta">Memuat data dari Sheet1...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filter-group">
+        <input type="text" id="search-input" placeholder="Cari tahun pelajaran / semester..." oninput="renderPortal()" />
+        <select id="filter-tahun" onchange="renderPortal()">
+          <option value="">Semua Tahun Pelajaran</option>
+        </select>
+      </div>
+      <button class="btn btn-outline" onclick="loadPortalData()">↻ Muat Ulang</button>
+    </div>
+
+    <div id="portal-content">
+      <div class="state-box">Memuat daftar folder semester dari Google Spreadsheet (Sheet1)...</div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="footer-year"></span> Kurikulum SMANKO SULSEL — Portal Pembuka Jam Mengajar Guru
+  </footer>
+
+  <script>
+    const PORTAL_API_URL = 'https://script.google.com/macros/s/AKfycbzknxYMAZ8PgrYphM4pil8uNRKAQ90mJhfYKEZ3OrqextM5Kp-1yeFAOtlD6X_QQOtvCQ/exec';
+
+    let allItems = [];
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    window.addEventListener('DOMContentLoaded', loadPortalData);
+
+    function formatSemester(val) {
+      const s = String(val || '').trim();
+      if (s === '1' || s.toUpperCase() === 'GANJIL') return 'Semester Ganjil';
+      if (s === '2' || s.toUpperCase() === 'GENAP') return 'Semester Genap';
+      return s || 'Semester -';
+    }
+
+    function getSemesterClass(val) {
+      const up = String(val || '').toUpperCase();
+      if (up === '1' || up.includes('GANJIL')) return 'sem-ganjil';
+      if (up === '2' || up.includes('GENAP')) return 'sem-genap';
+      return 'sem-lain';
+    }
+
+    function resolveTargetUrl(raw) {
+      const link = String(raw || '').trim();
+      if (!link || link === '-') return '';
+      if (/^https?:\/\//i.test(link)) return link;
+      if (link.startsWith('/') || link.startsWith('./') || link.startsWith('../') || link.includes('.html')) {
+        return link;
+      }
+      // Jika hanya berisi nama folder (misal "2025-2026-ganjil"), arahkan ke folder/index.html
+      return `${link.replace(/\/+$/, '')}.html`;
+    }
+
+    async function loadPortalData() {
+      const content = document.getElementById('portal-content');
+      const meta = document.getElementById('portal-meta');
+
+      content.innerHTML = '<div class="state-box">Memuat daftar folder semester dari Google Spreadsheet (Sheet1)...</div>';
+      meta.textContent = 'Menghubungkan ke Sheet1...';
+
+      try {
+        const res = await fetch(`${PORTAL_API_URL}?action=getPortalData`);
+        const data = await res.json();
+
+        if (!data.success) {
+          content.innerHTML = `<div class="state-box error">${escapeHtml(data.message || 'Gagal memuat data.')}</div>`;
+          meta.textContent = 'Gagal memuat data';
+          return;
+        }
+
+        allItems = data.items || [];
+        populateYearFilter(allItems);
+        meta.textContent = `Total ${allItems.length} periode • Diperbarui: ${data.updatedAt || '-'}`;
+        renderPortal();
+      } catch (err) {
+        content.innerHTML = `<div class="state-box error">
+          Tidak dapat terhubung ke server Apps Script. Pastikan deployment Web App sudah diperbarui dan akses diset ke <strong>Siapa saja (Anyone)</strong>.
+        </div>`;
+        meta.textContent = 'Koneksi gagal';
+      }
+    }
+
+    function populateYearFilter(items) {
+      const select = document.getElementById('filter-tahun');
+      const current = select.value;
+      const years = [...new Set(items.map(it => it.tahunPelajaran).filter(Boolean))].sort().reverse();
+
+      let html = '<option value="">Semua Tahun Pelajaran</option>';
+      years.forEach(y => {
+        const sel = (y === current) ? 'selected' : '';
+        html += `<option value="${escapeHtml(y)}" ${sel}>${escapeHtml(y)}</option>`;
+      });
+      select.innerHTML = html;
+    }
+
+    function renderPortal() {
+      const content = document.getElementById('portal-content');
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const filterYear = document.getElementById('filter-tahun').value;
+
+      const filtered = allItems.filter(it => {
+        if (filterYear && it.tahunPelajaran !== filterYear) return false;
+        if (!q) return true;
+        const hay = `${it.tahunPelajaran} ${formatSemester(it.semester)} ${it.judul} ${it.status} ${it.link}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        content.innerHTML = '<div class="state-box">Belum ada data semester yang sesuai di Sheet1.</div>';
+        return;
+      }
+
+      // Langsung tampilkan semua kartu dalam satu grid tanpa pengelompokan Tahun Pelajaran
+      let html = `<div class="cards-grid">`;
+
+      filtered.forEach(it => {
+        const semLabel = formatSemester(it.semester);
+        const semCls = getSemesterClass(it.semester);
+        const title = it.judul || semLabel;
+        const targetUrl = resolveTargetUrl(it.link);
+        const hasLink = Boolean(targetUrl);
+        const isArsip = String(it.status || '').toUpperCase().includes('ARSIP') || String(it.status || '').toUpperCase().includes('NON');
+
+        const statusHtml = it.status
+          ? `<span class="status-badge ${isArsip ? 'arsip' : ''}">${escapeHtml(it.status)}</span>`
+          : '';
+
+        const pathHtml = hasLink ? `<div class="card-path">📁 ${escapeHtml(it.link)}</div>` : '';
+
+        const btnHtml = hasLink
+          ? `<a class="btn btn-primary" href="${escapeHtml(targetUrl)}">Masuk Aplikasi →</a>`
+          : `<span class="btn btn-disabled">Folder / Link Belum Tersedia</span>`;
+
+        html += `<div class="portal-card">
+          <div>
+            <div class="card-top">
+              <span class="sem-badge ${semCls}">${escapeHtml(semLabel)}</span>
+              ${statusHtml}
+            </div>
+            <h3 class="card-title">${escapeHtml(title)}</h3>
+            <p class="card-meta">Tahun Pelajaran ${escapeHtml(it.tahunPelajaran || '-')}</p>
+            ${pathHtml}
+          </div>
+          ${btnHtml}
+        </div>`;
+      });
+
+      html += `</div>`;
+      content.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
