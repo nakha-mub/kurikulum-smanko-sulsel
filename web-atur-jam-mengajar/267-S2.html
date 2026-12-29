@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengaturan Jam Mengajar Guru (267-S2) - SMANKO SULSEL</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/Logo SMANKO fix (bg putih).png">
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #09355c;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --locked-bg: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* ===== HALAMAN LOGIN ===== */
+    #login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+      padding: 20px;
+    }
+    .login-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .login-card img {
+      width: 85px;
+      height: 85px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+    .login-card h2 { margin: 0 0 4px; font-size: 1.25rem; color: var(--primary); }
+    .login-card p { margin: 0 0 24px; font-size: 0.85rem; color: var(--muted); }
+    .form-group { text-align: left; margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--accent); color: #1e293b; }
+    .btn-warning:hover { background: #d97706; color: #fff; }
+    .btn-outline { background: #e2e8f0; color: var(--text); }
+    .btn-outline:hover { background: #cbd5e1; }
+    .btn-tab-active { background: var(--primary); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 12px; }
+
+    /* ===== HALAMAN UTAMA (FIXED / STICKY TOP) ===== */
+    #app-page { display: none; }
+
+    .sticky-top-area {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .header-left img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 4px;
+    }
+    .header-title h1 { margin: 0; font-size: 1.25rem; }
+    .header-title .school { font-size: 0.9rem; color: #e2e8f0; margin-top: 2px; font-weight: 500; }
+    .header-title .meta {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.15);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+
+    .toolbar-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 20px;
+    }
+    .toolbar {
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .toolbar select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 260px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    .container { max-width: 1380px; margin: 16px auto 40px; padding: 0 20px; }
+
+    /* ===== KOTAK RINGKASAN GURU ===== */
+    #guru-summary {
+      display: none;
+      background: var(--card);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    #guru-summary h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.05rem; }
+    #guru-summary .summary-total { font-weight: 700; color: var(--success); margin-bottom: 10px; }
+    #guru-summary ul { margin: 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.7; }
+
+    /* ===== HALAMAN INPUT MAPEL PILIHAN (CAKARAN A1:G6) ===== */
+    .cakaran-card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .cakaran-card-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cakaran-card-header h3 { margin: 0; font-size: 1rem; }
+    .cakaran-card table { width: 100%; border-collapse: collapse; }
+    .cakaran-card th {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 10px;
+      font-size: 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .cakaran-card td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .cakaran-card input[type="text"] {
+      width: 100%;
+      min-width: 110px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .cakaran-card input[type="number"] {
+      width: 100%;
+      max-width: 72px;
+      padding: 8px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    .cakaran-card th.col-no,
+    .cakaran-card td.col-no {
+      width: 55px;
+      text-align: center;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cakaran-card th.col-jp,
+    .cakaran-card td.col-jp {
+      width: 85px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .cakaran-card-footer {
+      padding: 12px 18px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ===== TABEL ===== */
+    .table-wrap {
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      max-height: calc(100vh - 200px);
+      overflow: auto;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+    thead th {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 10px;
+      text-align: left;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid #0f172a;
+    }
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.separator-row {
+      background: #e2e8f0;
+      color: #475569;
+      font-weight: 600;
+    }
+    tbody tr.separator-row:hover { background: #e2e8f0; }
+    td select.inp-guru {
+      width: 100%;
+      min-width: 180px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+    .kode-badge {
+      display: inline-block;
+      min-width: 48px;
+      text-align: center;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .jp-badge {
+      display: inline-block;
+      min-width: 54px;
+      text-align: center;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .rekap-list { margin: 0; padding-left: 18px; line-height: 1.6; }
+
+    #status-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HALAMAN LOGIN ================= -->
+  <div id="login-page">
+    <div class="login-card">
+      <img src="assets/img/Logo SMANKO fix (bg putih).png" alt="Logo SMANKO SULSEL" onerror="this.src='https://via.placeholder.com/85?text=SMANKO'">
+      <h2>Pengaturan Jam Mengajar Guru</h2>
+      <p style="margin-bottom:10px;">SMAN Khusus Keberbakatan Olahraga<br>Provinsi Sulawesi Selatan</p>
+      <div id="login-meta" style="font-size:0.82rem; font-weight:600; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; display:inline-block; padding:4px 12px; border-radius:20px; margin-bottom:20px;">
+        Tahun Pelajaran: Memuat... | Semester: -
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Masukkan username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Masukkan password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-login">Masuk</button>
+        <a href="index.html" class="btn btn-outline" style="width:100%; margin-top:10px; text-decoration:none;">← Kembali ke Portal</a>
+        <div id="login-error" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN UTAMA ================= -->
+  <div id="app-page">
+    <div class="sticky-top-area">
+      <header class="header">
+        <div class="header-left">
+          <img src="assets/img/Logo SMANKO fix (bg putih).png" alt="Logo SMANKO SULSEL" onerror="this.src='https://via.placeholder.com/64?text=SMANKO'">
+          <div class="header-title">
+            <h1>Pengaturan Jam Mengajar Guru</h1>
+            <div class="school">SMAN Khusus Keberbakatan Olahraga Provinsi Sulawesi Selatan</div>
+            <div class="meta" id="meta-info">Tahun Pelajaran: - | Semester: -</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <span id="user-greeting" style="font-size:0.9rem;"></span>
+          <a href="index.html" class="btn btn-warning btn-sm" style="text-decoration:none;">← Kembali</a>
+          <a href="https://docs.google.com/spreadsheets/d/1iQkUlIqRKJ8OCX48YX11I_-a2oNN7cgZLVnHY714Xo4/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm" style="text-decoration:none;">🔗 Link Spreadsheet</a>
+          <button class="btn btn-danger btn-sm" onclick="logout()">Keluar</button>
+        </div>
+      </header>
+
+      <div class="toolbar-wrap">
+        <div class="toolbar">
+          <div class="nav-tabs">
+            <button id="tab-pembagian" class="btn btn-sm btn-tab-active" onclick="switchView('pembagian')">📋 Pembagian Jam</button>
+            <button id="tab-kolektif" class="btn btn-sm btn-outline" onclick="switchView('kolektif')">📊 Ringkasan Kolektif</button>
+            <button id="tab-cakaran" class="btn btn-sm btn-outline" onclick="switchView('cakaran')">🎯 Mapel Pilihan XI &amp; XII</button>
+          </div>
+          <div id="filter-guru-wrap">
+            <select id="search-input" onchange="filterTable()">
+              <option value="">-- Pilih Nama Guru untuk Ringkasan JP --</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary btn-sm" style="width:auto;" onclick="loadTableData(false)">↻ Muat Ulang</button>
+            <button class="btn btn-success btn-sm" id="btn-save-all" onclick="saveAllChanges()">💾 Simpan Semua</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- ===== VIEW 1: PEMBAGIAN JAM ===== -->
+      <div id="view-pembagian">
+        <div id="guru-summary"></div>
+
+        <div class="table-wrap">
+          <table id="jam-table">
+            <thead id="table-head"></thead>
+            <tbody id="table-body">
+              <tr><td style="text-align:center; padding:30px;">Memuat data dari Google Spreadsheet...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== VIEW 2: RINGKASAN KOLEKTIF SEMUA GURU ===== -->
+      <div id="view-kolektif" style="display:none;">
+        <div class="table-wrap">
+          <table id="kolektif-table">
+            <thead>
+              <tr>
+                <th style="width:55px; text-align:center;">No</th>
+                <th style="width:110px; text-align:center;">Kode Guru</th>
+                <th style="min-width:220px;">Nama Guru</th>
+                <th style="width:110px; text-align:center;">Total JP</th>
+                <th>Ringkasan Mapel</th>
+              </tr>
+            </thead>
+            <tbody id="kolektif-body">
+              <tr><td colspan="5" style="text-align:center; padding:30px;">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== VIEW 3: INPUT MAPEL PILIHAN KELAS XI & XII (A1:G6) ===== -->
+      <div id="view-cakaran" style="display:none;">
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <!-- Kelas XI -->
+          <div class="cakaran-card">
+            <div class="cakaran-card-header">
+              <h3>Cakaran Mapel Pilihan — Kelas XI (Cell A1:G6)</h3>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead id="cakaran-head-XI"></thead>
+                <tbody id="cakaran-body-XI"></tbody>
+              </table>
+            </div>
+            <div class="cakaran-card-footer">
+              <button class="btn btn-success btn-sm" id="btn-save-XI" onclick="saveCakaran('XI')">💾 Simpan Kelas XI</button>
+            </div>
+          </div>
+
+          <!-- Kelas XII -->
+          <div class="cakaran-card">
+            <div class="cakaran-card-header">
+              <h3>Cakaran Mapel Pilihan — Kelas XII (Cell A1:G6)</h3>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead id="cakaran-head-XII"></thead>
+                <tbody id="cakaran-body-XII"></tbody>
+              </table>
+            </div>
+            <div class="cakaran-card-footer">
+              <button class="btn btn-success btn-sm" id="btn-save-XII" onclick="saveCakaran('XII')">💾 Simpan Kelas XII</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="status-bar"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbw1UnmmnAKBnWm_ucqXvlf-s7cbucwe9cKPfzBBgvUoptVDgMA5ABxo7G39aQIHk44ddw/exec';
+    const CACHE_KEY = 'smanko_app_data_cache_267s2';
+
+    let appData = null;
+    let cakaranDirty = false;
+    let currentView = 'pembagian';
+
+    function showStatus(msg, isError = false) {
+      const bar = document.getElementById('status-bar');
+      bar.textContent = msg;
+      bar.style.background = isError ? '#dc2626' : '#16a34a';
+      bar.style.display = 'block';
+      setTimeout(() => { bar.style.display = 'none'; }, 3500);
+    }
+
+    function formatSemester(val) {
+      const s = String(val || '').trim();
+      if (s === '1') return 'Ganjil';
+      if (s === '2') return 'Genap';
+      return s || '-';
+    }
+
+    function updateMetaTexts(data) {
+      if (!data) return;
+      const text = `Tahun Pelajaran: ${data.tahunPelajaran || '-'} | Semester: ${formatSemester(data.semester)}`;
+      const loginMeta = document.getElementById('login-meta');
+      const headerMeta = document.getElementById('meta-info');
+      if (loginMeta) loginMeta.textContent = text;
+      if (headerMeta) headerMeta.textContent = text;
+    }
+
+    function switchView(viewName) {
+      const views = {
+        pembagian: document.getElementById('view-pembagian'),
+        kolektif: document.getElementById('view-kolektif'),
+        cakaran: document.getElementById('view-cakaran')
+      };
+      const tabs = {
+        pembagian: document.getElementById('tab-pembagian'),
+        kolektif: document.getElementById('tab-kolektif'),
+        cakaran: document.getElementById('tab-cakaran')
+      };
+      const filterWrap = document.getElementById('filter-guru-wrap');
+      const btnSaveAll = document.getElementById('btn-save-all');
+
+      const previousView = currentView;
+      currentView = viewName;
+
+      Object.keys(views).forEach(k => {
+        views[k].style.display = (k === viewName) ? 'block' : 'none';
+        tabs[k].className = (k === viewName) ? 'btn btn-sm btn-tab-active' : 'btn btn-sm btn-outline';
+      });
+
+      filterWrap.style.display = (viewName === 'pembagian') ? 'block' : 'none';
+      btnSaveAll.style.display = (viewName === 'pembagian') ? 'inline-flex' : 'none';
+
+      if (viewName === 'kolektif') {
+        renderKolektifTable();
+      } else if (viewName === 'cakaran') {
+        renderCakaranForms();
+      } else if (viewName === 'pembagian' && (previousView === 'cakaran' || cakaranDirty)) {
+        cakaranDirty = false;
+        loadTableData(false);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Tampilkan cache terlebih dahulu agar tampilan langsung muncul instan
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try {
+          appData = JSON.parse(cached);
+          updateMetaTexts(appData);
+        } catch (e) {}
+      }
+
+      const savedUser = localStorage.getItem('smanko_user');
+      if (savedUser) {
+        showApp(JSON.parse(savedUser), Boolean(appData));
+      } else {
+        loadLoginMeta();
+      }
+    });
+
+    async function loadLoginMeta() {
+      const metaEl = document.getElementById('login-meta');
+      if (!metaEl) return;
+      try {
+        const res = await fetch(`${API_URL}?action=getData`);
+        const data = await res.json();
+        if (data && data.success) {
+          appData = data;
+          localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+          updateMetaTexts(data);
+        }
+      } catch (err) {
+        if (!appData) metaEl.textContent = 'Tahun Pelajaran: - | Semester: -';
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const btn = document.getElementById('btn-login');
+      const errEl = document.getElementById('login-error');
+
+      errEl.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'login', username, password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          localStorage.setItem('smanko_user', JSON.stringify(data.user));
+          showApp(data.user, Boolean(appData));
+        } else {
+          errEl.textContent = data.message || 'Login gagal.';
+        }
+      } catch (err) {
+        errEl.textContent = 'Gagal terhubung ke server Apps Script. Pastikan URL API sudah benar.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    });
+
+    function showApp(user, hasCache = false) {
+      document.getElementById('login-page').style.display = 'none';
+      document.getElementById('app-page').style.display = 'block';
+      document.getElementById('user-greeting').textContent = `Halo, ${user.nama}`;
+
+      if (hasCache && appData) {
+        // Render langsung dari cache/hasil loadLoginMeta
+        applyDataToUI(appData);
+        // Tetap sinkronisasi diam-diam di latar belakang
+        loadTableData(true);
+      } else if (appData) {
+        applyDataToUI(appData);
+      } else {
+        loadTableData(false);
+      }
+    }
+
+    function applyDataToUI(data) {
+      updateMetaTexts(data);
+      populateSearchDropdown(data.listGuru);
+      renderTable(data);
+      filterTable();
+      renderKolektifTable();
+      renderCakaranForms();
+    }
+
+    function logout() {
+      localStorage.removeItem('smanko_user');
+      location.reload();
+    }
+
+    async function loadTableData(isSilent = false) {
+      const tbody = document.getElementById('table-body');
+      if (!isSilent) {
+        tbody.innerHTML = '<tr><td style="text-align:center; padding:30px;">Memuat data dari Google Spreadsheet...</td></tr>';
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?action=getData`);
+        const data = await res.json();
+
+        if (!data.success) {
+          if (!isSilent) {
+            tbody.innerHTML = `<tr><td style="text-align:center; color:red; padding:20px;">${data.message}</td></tr>`;
+          }
+          return;
+        }
+
+        appData = data;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+        applyDataToUI(data);
+        if (isSilent) showStatus('Data terbaru berhasil disinkronkan.');
+      } catch (err) {
+        if (!isSilent) {
+          tbody.innerHTML = '<tr><td style="text-align:center; color:red; padding:20px;">Gagal memuat data. Periksa URL API Apps Script.</td></tr>';
+        }
+      }
+    }
+
+    function populateSearchDropdown(listGuru) {
+      const searchSelect = document.getElementById('search-input');
+      const currentVal = searchSelect.value;
+      let options = '<option value="">-- Pilih Nama Guru untuk Ringkasan JP --</option>';
+      (listGuru || []).forEach(g => {
+        const selected = (g === currentVal) ? 'selected' : '';
+        options += `<option value="${escapeHtml(g)}" ${selected}>${escapeHtml(g)}</option>`;
+      });
+      searchSelect.innerHTML = options;
+    }
+
+    function renderTable(data) {
+      const thead = document.getElementById('table-head');
+      const tbody = document.getElementById('table-body');
+
+      let headHtml = '<tr>';
+      data.headers.forEach(h => { headHtml += `<th>${escapeHtml(h)}</th>`; });
+      headHtml += '<th>Aksi</th></tr>';
+      thead.innerHTML = headHtml;
+
+      const { guru: colGuru, kodeGuru: colKodeGuru } = data.colIndex;
+
+      // Optimasi: buat string <option> daftar guru sekali saja
+      const guruOptionsHtml = '<option value="">-- Pilih Guru --</option>' +
+        (data.listGuru || []).map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+
+      let bodyHtml = '';
+
+      data.rows.forEach((rowObj) => {
+        const isSep = rowObj.isSeparator;
+        const rowClass = isSep ? 'separator-row' : '';
+        bodyHtml += `<tr class="${rowClass}" data-sheet-row="${rowObj.sheetRow}" data-separator="${isSep}">`;
+
+        rowObj.values.forEach((val, cIdx) => {
+          if (isSep) {
+            bodyHtml += `<td>${escapeHtml(val)}</td>`;
+          } else if (cIdx === colGuru) {
+            const selectedOpt = val
+              ? guruOptionsHtml.replace(`value="${escapeHtml(val)}"`, `value="${escapeHtml(val)}" selected`)
+              : guruOptionsHtml;
+            bodyHtml += `<td><select class="inp-guru" onchange="onGuruChange(this)">${selectedOpt}</select></td>`;
+          } else if (cIdx === colKodeGuru) {
+            bodyHtml += `<td class="cell-kode-guru"><span class="kode-badge">${escapeHtml(val || '-')}</span></td>`;
+          } else {
+            bodyHtml += `<td>${escapeHtml(val)}</td>`;
+          }
+        });
+
+        if (isSep) {
+          bodyHtml += `<td>-</td></tr>`;
+        } else {
+          bodyHtml += `<td>
+            <button class="btn btn-success btn-sm" onclick="saveSingleRow(this)">Simpan</button>
+          </td></tr>`;
+        }
+      });
+
+      tbody.innerHTML = bodyHtml;
+    }
+
+    // Render form input Cakaran Mapel Pilihan XI & XII sesuai rentang A1:G6
+    function renderCakaranForms() {
+      ['XI', 'XII'].forEach(kelas => {
+        const thead = document.getElementById(`cakaran-head-${kelas}`);
+        const tbody = document.getElementById(`cakaran-body-${kelas}`);
+        if (!thead || !tbody) return;
+
+        const cak = (appData && appData.cakaran && appData.cakaran[kelas])
+          ? appData.cakaran[kelas]
+          : { headers: [], rows: [] };
+
+        const headers = cak.headers || [];
+        const rows = cak.rows || [];
+
+        // Header (A1:G1) — perkecil kolom No (index 0) dan kolom JP
+        let headHtml = '<tr>';
+        for (let c = 0; c < 7; c++) {
+          const hText = headers[c] || `Kolom ${String.fromCharCode(65 + c)}`;
+          const isNo = c === 0;
+          const isJP = String(hText).toUpperCase().includes('JP');
+          const cls = isNo ? 'class="col-no"' : (isJP ? 'class="col-jp"' : '');
+          headHtml += `<th ${cls}>${escapeHtml(hText)}</th>`;
+        }
+        headHtml += '</tr>';
+        thead.innerHTML = headHtml;
+
+        // Baris Data (A2:G6)
+        let bodyHtml = '';
+        for (let r = 0; r < 5; r++) {
+          const rowVals = rows[r] || [];
+          bodyHtml += `<tr data-row="${r}">`;
+          for (let c = 0; c < 7; c++) {
+            const val = rowVals[c] !== undefined ? rowVals[c] : '';
+            const hText = headers[c] || '';
+            const isNo = c === 0;
+            const isJP = String(hText).toUpperCase().includes('JP');
+
+            if (isNo) {
+              // Kolom No: teks statis (bukan input) agar tidak bisa diubah
+              bodyHtml += `<td class="col-no cak-cell" data-col="${c}">${escapeHtml(val)}</td>`;
+            } else if (isJP) {
+              // Kolom JP: hanya menerima angka dan lebar diperkecil
+              bodyHtml += `<td class="col-jp"><input type="number" min="0" step="1" class="cak-cell" data-col="${c}" value="${escapeHtml(val)}" /></td>`;
+            } else {
+              bodyHtml += `<td><input type="text" class="cak-cell" data-col="${c}" value="${escapeHtml(val)}" /></td>`;
+            }
+          }
+          bodyHtml += '</tr>';
+        }
+        tbody.innerHTML = bodyHtml;
+      });
+    }
+
+    // Simpan perubahan A2:G6 ke Google Sheets & langsung sinkronkan ke Pembagian Jam + Ringkasan Kolektif
+    async function saveCakaran(kelas) {
+      const tbody = document.getElementById(`cakaran-body-${kelas}`);
+      const btn = document.getElementById(`btn-save-${kelas}`);
+      const trs = tbody.querySelectorAll('tr[data-row]');
+
+      const rows = Array.from(trs).map(tr => {
+        const rowArr = [];
+        for (let c = 0; c < 7; c++) {
+          const el = tr.querySelector(`.cak-cell[data-col="${c}"]`);
+          if (!el) {
+            rowArr.push('');
+          } else if (el.tagName === 'INPUT') {
+            rowArr.push(el.value.trim());
+          } else {
+            rowArr.push(el.textContent.trim()); // Mengambil teks statis dari kolom No
+          }
+        }
+        return rowArr;
+      });
+
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'saveCakaran',
+            kelas: kelas,
+            rows: rows
+          })
+        });
+        const result = await res.json();
+        if (result.success) {
+          cakaranDirty = false;
+          if (!appData.cakaran) appData.cakaran = { XI: { headers: [], rows: [] }, XII: { headers: [], rows: [] } };
+          appData.cakaran[kelas].rows = rows;
+
+          // Langsung perbarui tabel Pembagian Jam & Ringkasan Kolektif tanpa reload
+          syncCakaranToPembagianTable(kelas, rows);
+          localStorage.setItem(CACHE_KEY, JSON.stringify(appData));
+        }
+        showStatus(result.message, !result.success);
+      } catch (err) {
+        showStatus(`Gagal menyimpan Mapel Pilihan Kelas ${kelas}.`, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = `💾 Simpan Kelas ${kelas}`;
+      }
+    }
+
+    // Sinkronisasi langsung perubahan Mapel Pilihan ke tabel Pembagian Jam & Ringkasan Kolektif tanpa reload
+    function syncCakaranToPembagianTable(kelas, cakaranRows) {
+      if (!appData || !appData.headers || !appData.rows) return;
+
+      const colMapel = appData.colIndex.mapel;
+      const colJP = appData.colIndex.jp;
+      const colKelas = appData.headers.findIndex(h => String(h).toUpperCase().includes('KELAS'));
+      const colNo = appData.headers.findIndex(h => String(h).toUpperCase() === 'NO' || String(h).toUpperCase().includes('URUT'));
+
+      const lookup = {};
+      (cakaranRows || []).forEach(r => {
+        const no = parseInt(r[0], 10);
+        if (no >= 9 && no <= 13) {
+          lookup[no] = {
+            mapel: r[1] || '',
+            jp: r[2] || ''
+          };
+        }
+      });
+
+      const tbody = document.getElementById('table-body');
+      const trs = tbody ? tbody.querySelectorAll('tr[data-sheet-row]') : [];
+
+      appData.rows.forEach((rowObj, idx) => {
+        if (rowObj.isSeparator) return;
+
+        const vals = rowObj.values;
+        const noVal = colNo !== -1 ? parseInt(vals[colNo], 10) : (idx + 1);
+        const kelasVal = colKelas !== -1 ? String(vals[colKelas]).toUpperCase() : '';
+
+        const matchKelas = kelas === 'XII'
+          ? kelasVal.includes('XII')
+          : (kelasVal.includes('XI') && !kelasVal.includes('XII'));
+
+        if (matchKelas && noVal >= 9 && noVal <= 13 && lookup[noVal]) {
+          if (colMapel !== -1 && lookup[noVal].mapel) {
+            vals[colMapel] = lookup[noVal].mapel;
+          }
+          if (colJP !== -1 && lookup[noVal].jp !== '') {
+            vals[colJP] = lookup[noVal].jp;
+          }
+
+          const tr = trs[idx];
+          if (tr) {
+            const cells = tr.querySelectorAll('td');
+            if (colMapel !== -1 && cells[colMapel] && lookup[noVal].mapel) {
+              cells[colMapel].textContent = lookup[noVal].mapel;
+            }
+            if (colJP !== -1 && cells[colJP] && lookup[noVal].jp !== '') {
+              cells[colJP].textContent = lookup[noVal].jp;
+            }
+          }
+        }
+      });
+
+      filterTable();
+      renderKolektifTable();
+    }
+
+    function onGuruChange(selectEl) {
+      const tr = selectEl.closest('tr');
+      const namaGuru = selectEl.value;
+      const kodeCell = tr.querySelector('.cell-kode-guru');
+      if (kodeCell && appData && appData.guruKodeMap) {
+        const kodeBaru = namaGuru ? (appData.guruKodeMap[namaGuru] || '-') : '-';
+        kodeCell.innerHTML = `<span class="kode-badge">${escapeHtml(kodeBaru)}</span>`;
+      }
+      filterTable();
+    }
+
+    async function saveSingleRow(btn) {
+      const tr = btn.closest('tr');
+      const isSeparator = tr.dataset.separator === 'true';
+      if (isSeparator) return;
+
+      const sheetRow = parseInt(tr.dataset.sheetRow, 10);
+      const guru = tr.querySelector('.inp-guru')?.value || '';
+      const kodeGuru = (appData.guruKodeMap && guru) ? (appData.guruKodeMap[guru] || '') : '';
+
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'saveRow',
+            sheetRow,
+            isSeparator,
+            guru,
+            kodeGuru,
+            colIndex: appData.colIndex
+          })
+        });
+        const result = await res.json();
+        showStatus(result.message, !result.success);
+      } catch (err) {
+        showStatus('Gagal menyimpan perubahan.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan';
+      }
+    }
+
+    async function saveAllChanges() {
+      const trs = document.querySelectorAll('#table-body tr[data-sheet-row]');
+      const rows = Array.from(trs)
+        .filter(tr => tr.dataset.separator !== 'true')
+        .map(tr => {
+          const guru = tr.querySelector('.inp-guru')?.value || '';
+          const kodeGuru = (appData.guruKodeMap && guru) ? (appData.guruKodeMap[guru] || '') : '';
+          return {
+            sheetRow: parseInt(tr.dataset.sheetRow, 10),
+            isSeparator: false,
+            guru,
+            kodeGuru,
+            colIndex: appData.colIndex
+          };
+        });
+
+      showStatus('Menyimpan semua perubahan...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'saveAll', rows })
+        });
+        const result = await res.json();
+        showStatus(result.message, !result.success);
+      } catch (err) {
+        showStatus('Gagal menyimpan semua data.', true);
+      }
+    }
+
+    function getRombelColIndex() {
+      if (!appData || !appData.headers) return -1;
+      return appData.headers.findIndex(h => {
+        const up = String(h).toUpperCase();
+        return up.includes('ROMBEL') || up.includes('TUGAS TAMBAHAN');
+      });
+    }
+
+    function filterTable() {
+      const selectedGuru = document.getElementById('search-input').value.trim();
+      const summaryBox = document.getElementById('guru-summary');
+
+      if (!selectedGuru || !appData) {
+        summaryBox.style.display = 'none';
+        return;
+      }
+
+      const { mapel: colMapel, jp: colJP } = appData.colIndex;
+      const colRombel = getRombelColIndex();
+
+      const trs = document.querySelectorAll('#table-body tr[data-sheet-row]');
+      let totalJP = 0;
+      const mapelList = [];
+
+      trs.forEach(tr => {
+        if (tr.dataset.separator === 'true') return;
+        const selectEl = tr.querySelector('select.inp-guru');
+        if (!selectEl) return;
+
+        const namaGuru = selectEl.value.trim();
+        if (namaGuru === selectedGuru) {
+          const cells = tr.querySelectorAll('td');
+          const mapel = colMapel !== -1 && cells[colMapel] ? cells[colMapel].innerText.trim() : '-';
+          const rombel = colRombel !== -1 && cells[colRombel] ? cells[colRombel].innerText.trim() : '-';
+          const jpText = colJP !== -1 && cells[colJP] ? cells[colJP].innerText.trim() : '0';
+          const jpNum = parseFloat(jpText.replace(',', '.')) || 0;
+
+          totalJP += jpNum;
+          mapelList.push({ mapel, rombel, jp: jpNum });
+        }
+      });
+
+      summaryBox.style.display = 'block';
+
+      if (mapelList.length === 0) {
+        summaryBox.innerHTML = `<h3>Ringkasan Mengajar: ${escapeHtml(selectedGuru)}</h3>
+          <p style="margin:0; color:var(--muted);">Belum ada jam mengajar yang dipilih untuk guru ini.</p>`;
+        return;
+      }
+
+      let html = `<h3>Ringkasan Mengajar: ${escapeHtml(selectedGuru)}</h3>`;
+      html += `<div class="summary-total">Total Jumlah JP: ${totalJP} JP</div>`;
+      html += `<ul>`;
+      mapelList.forEach(item => {
+        const rombelText = (item.rombel && item.rombel !== '-') ? ` (${escapeHtml(item.rombel)})` : '';
+        html += `<li><strong>${escapeHtml(item.mapel)}</strong>${rombelText} — ${item.jp} JP</li>`;
+      });
+      html += `</ul>`;
+
+      summaryBox.innerHTML = html;
+    }
+
+    function renderKolektifTable() {
+      const tbody = document.getElementById('kolektif-body');
+      if (!appData || !appData.listGuru) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:30px;">Data belum tersedia.</td></tr>';
+        return;
+      }
+
+      const { mapel: colMapel, jp: colJP } = appData.colIndex;
+      const colRombel = getRombelColIndex();
+      const trs = document.querySelectorAll('#table-body tr[data-sheet-row]');
+
+      const guruMap = {};
+      appData.listGuru.forEach(g => {
+        guruMap[g] = { totalJP: 0, items: [] };
+      });
+
+      trs.forEach(tr => {
+        if (tr.dataset.separator === 'true') return;
+        const selectEl = tr.querySelector('select.inp-guru');
+        if (!selectEl) return;
+
+        const namaGuru = selectEl.value.trim();
+        if (!namaGuru) return;
+        if (!guruMap[namaGuru]) guruMap[namaGuru] = { totalJP: 0, items: [] };
+
+        const cells = tr.querySelectorAll('td');
+        const mapel = colMapel !== -1 && cells[colMapel] ? cells[colMapel].innerText.trim() : '-';
+        const rombel = colRombel !== -1 && cells[colRombel] ? cells[colRombel].innerText.trim() : '-';
+        const jpText = colJP !== -1 && cells[colJP] ? cells[colJP].innerText.trim() : '0';
+        const jpNum = parseFloat(jpText.replace(',', '.')) || 0;
+
+        guruMap[namaGuru].totalJP += jpNum;
+        guruMap[namaGuru].items.push({ mapel, rombel, jp: jpNum });
+      });
+
+      let html = '';
+      appData.listGuru.forEach((namaGuru, idx) => {
+        const kode = (appData.guruKodeMap && appData.guruKodeMap[namaGuru]) ? appData.guruKodeMap[namaGuru] : '-';
+        const info = guruMap[namaGuru] || { totalJP: 0, items: [] };
+
+        let mapelHtml = '<span style="color:var(--muted);">-</span>';
+        if (info.items.length > 0) {
+          mapelHtml = '<ul class="rekap-list">';
+          info.items.forEach(it => {
+            const rombelText = (it.rombel && it.rombel !== '-') ? ` (${escapeHtml(it.rombel)})` : '';
+            mapelHtml += `<li><strong>${escapeHtml(it.mapel)}</strong>${rombelText} — ${it.jp} JP</li>`;
+          });
+          mapelHtml += '</ul>';
+        }
+
+        html += `<tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td style="text-align:center;"><span class="kode-badge">${escapeHtml(kode)}</span></td>
+          <td><strong>${escapeHtml(namaGuru)}</strong></td>
+          <td style="text-align:center;"><span class="jp-badge">${info.totalJP} JP</span></td>
+          <td>${mapelHtml}</td>
+        </tr>`;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
